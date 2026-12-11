@@ -1,0 +1,21 @@
+name: Marca de água
+on:
+  repository_dispatch:
+    types: [watermark]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+concurrency:
+  group: watermark
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq
+      - run: bash process.sh
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          WORKER_SECRET: ${{ secrets.WORKER_SECRET }}
