@@ -11,7 +11,7 @@ wm_width() {
   r=$(ffprobe -v error -select_streams v:0 -show_entries stream_side_data=rotation -of csv=p=0 "$1" | head -1)
   r=${r#-}
   if [ "$r" = 90 ] || [ "$r" = 270 ]; then w=$h; fi
-  echo $(( w * 22 / 100 / 2 * 2 ))
+  echo $(( w * 26 / 100 / 2 * 2 ))
 }
 
 while true; do
